@@ -120,3 +120,12 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
 
 - El usuario confirmó que R usaba rf = 3% anual constante por defecto. Sigue
   siendo inferida la conversión a diaria, (1,03)^(1/252) − 1, y también la grilla.
+
+## 2026-11-30 — Grilla de V2.2 confirmada
+
+- Rápida ∈ {20, 30, 40, 50, 75, 100}, lenta ∈ {100, 150, 200, 250, 300}, con
+  rápida < lenta: 29 combinaciones (solo se excluye 100/100). Confirmada por el usuario.
+- Con esta grilla, 2021 elige 100/300 en vez de 40/100. El resultado OOS no
+  cambia: CAGR 3,60%, volatilidad 14,28%, Sharpe 0,113, drawdown −29,11%.
+- Única convención que sigue siendo inferida: la conversión diaria de rf y la
+  exclusión del calentamiento en el Sharpe de entrenamiento.

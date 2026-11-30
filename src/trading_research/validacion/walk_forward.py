@@ -10,8 +10,6 @@ corre un único backtest, de modo que el costo de cambiar de parámetros entre
 años queda incluido.
 
 Supuestos sin confirmar contra R (ver docs/decisiones.md):
-  * La grilla de combinaciones. La grilla por defecto reproduce las
-    selecciones y métricas de V2.2; agregar rápida = 10 cambia 2021–2022.
   * Conversión diaria de rf (el 3% anual está confirmado; ver backtest.metricas).
   * El Sharpe de entrenamiento se mide desde el primer día con la media lenta
     completa (se excluye el período de calentamiento sin exposición).
@@ -27,8 +25,9 @@ from ..backtest import RF_ANUAL_DEFECTO, ejecutar, sharpe
 from ..senales import senal_mac
 
 GRILLA_DEFECTO: tuple[tuple[int, int], ...] = tuple(
-    (k, l) for k in (20, 30, 40, 50, 60) for l in (100, 150, 200, 250)
-)
+    (k, l) for k in (20, 30, 40, 50, 75, 100) for l in (100, 150, 200, 250, 300)
+    if k < l
+)  # 29 combinaciones, confirmada por el usuario (se excluye 100/100)
 
 
 @dataclass(frozen=True)
