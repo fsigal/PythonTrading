@@ -91,7 +91,7 @@ def main(dir_csv: str, salida: str) -> None:
                                    "la validación no es una muestra virgen para SPY.")}
     pd.DataFrame({k: df["valor"] for k, df in corridas.items()}).to_csv(
         out / "series.csv", float_format="%.8g")
-    pd.concat({k: w.dropna() for k, w in pesos.items() if k in HIPOTESIS}, axis=1).to_csv(
+    pd.concat({k: w.dropna() for k, w in pesos.items() if k in HIPOTESIS}, axis=1, sort=True).to_csv(
         out / "pesos_mensuales.csv", float_format="%.4g")
     (out / "resultados.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))
     print(json.dumps({k: res[k] for k in ("veredicto",)}, indent=1))
