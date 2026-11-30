@@ -155,3 +155,9 @@ def test_gobernanza_paper_si_broker_no():
     exigir_autorizacion("paper_trading")
     assert ESTADO_OPERATIVO["broker_execution"] == "DISABLED"
     assert ESTADO_OPERATIVO["signal_eligible"] is False
+
+
+def test_inicio_no_autorizado_no_se_puede_pedir():
+    from datetime import date
+    with pytest.raises(PermissionError):
+        precios_desde_json(_json(_precios()), inicio_muestra=date(2026, 6, 2))

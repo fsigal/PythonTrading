@@ -202,3 +202,14 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   sigue bloqueando todo desde 2023.
 - Registro prospectivo en `registro/paper_trading/recomendaciones.jsonl`
   (cadena de hashes, sin precios de EODHD).
+
+## 2026-11-30 — Replay histórico del motor (prueba de funcionamiento)
+
+- Pedido del usuario: correr el motor día por día sobre datos pasados. Se le
+  ofreció arrancar el 2/6/2026 (abriendo jun–sep del test bloqueado) y **eligió
+  arrancar el 17/10/2026**, sin abrir nada nuevo del test.
+- `scripts/replay_motor.py`: 29 decisiones (19/10 a 27/11/2026), registro propio
+  en el directorio de salida, nunca en `registro/paper_trading/`. Es una prueba
+  de que el motor funciona, no evidencia prospectiva.
+- `datos.prospectivo.INICIOS_AUTORIZADOS` lista los inicios permitidos; hoy solo
+  el 17/10/2026.
