@@ -1,6 +1,6 @@
 # Paso 4 — Rotación y tendencia entre clases de activos
 
-Estado: **propuesto el 30/11/2026, antes de correr ninguna estrategia.** Queda
+Estado: **registrado el 30/11/2026 (aprobado por el usuario), antes de correr ninguna estrategia.** Queda
 registrado cuando el usuario lo aprueba; desde ahí no se cambia.
 
 ## 1. Pregunta
