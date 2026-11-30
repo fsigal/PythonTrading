@@ -82,3 +82,36 @@ proyecto en R. Los bloqueos B01–B06 siguen abiertos.
   una tasa libre de riesgo o usa otra fórmula. **Pendiente de confirmar.**
 - La selección walk-forward de MAC de V2.2 (CAGR 3,61%) todavía no está
   portada: requiere conocer la regla de selección de parámetros.
+
+## 2026-11-30 — Sharpe, costos y walk-forward de V2.2
+
+Fuente: capturas de una revisión del código R (`04_backtest.R`) compartidas por
+el usuario. Esto revela detalles del backtesting en R, no de GARCH/EWMA, así
+que no afecta la independencia de la línea C02.
+
+Confirmado por esas capturas:
+- Retorno de estrategia p_t·r_t − |p_t − p_{t−1}|·(c + s), con c = 0,10% y
+  s = 0,05% (15 pb en total) y la señal del día anterior. El motor ya hacía esto.
+- Sharpe = √252 · media(r − rf) / desvío muestral(r − rf).
+- Walk-forward anual con ventana expansiva, eligiendo la combinación con mayor
+  Sharpe de entrenamiento y manteniéndola fija el año siguiente.
+
+**Inferido, sin confirmar en el código R:**
+- rf = 3% anual, convertido a diario como (1,03)^(1/252) − 1. Con eso Buy & Hold
+  da Sharpe 0,450 y la estrategia OOS 0,113, iguales a R.
+- Grilla: rápida ∈ {20, 30, 40, 50, 60}, lenta ∈ {100, 150, 200, 250}. Si se
+  agrega rápida = 10, 2021 y 2022 eligen 10/100 y el CAGR baja a 2,96%.
+- El Sharpe de entrenamiento excluye el calentamiento de la media lenta.
+
+| Métrica (walk-forward 2015–2022) | R (V2.2) | Python |
+|---|---|---|
+| CAGR | 3,61% | 3,60% |
+| Volatilidad | 14,30% | 14,28% |
+| Sharpe | 0,113 | 0,113 |
+| Drawdown máximo | −29,1% | −29,11% |
+| Selección 2015 / 2016 / 2017 | 40/150, ?/100, 40/100 | 40/150, 40/100, 40/100 |
+| Sharpe entrenamiento 2015 / 16 / 17 | 1,180 / 0,818 / 0,641 | 1,182 / 0,818 / 0,641 |
+| Sharpe OOS 2015 / 16 / 17 | −1,060 / −0,372 / 2,520 | −1,070 / −0,372 / 2,521 |
+
+Las diferencias restantes son compatibles con el cambio de proveedor de datos
+(V2.2 es anterior a EODHD).

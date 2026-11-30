@@ -77,9 +77,9 @@ def test_metricas_valores_conocidos():
     assert retorno_acumulado(r) == pytest.approx(1.1 * 0.95 * 1.02 * 0.9 * 1.08 - 1)
     assert cagr(r) == pytest.approx((1 + retorno_acumulado(r)) ** (252 / 5) - 1)
     assert volatilidad_anual(r) == pytest.approx(np.std(r, ddof=1) * np.sqrt(252))
-    assert sharpe(r) == pytest.approx(r.mean() / r.std(ddof=1) * np.sqrt(252))
+    assert sharpe(r, 0.0) == pytest.approx(r.mean() / r.std(ddof=1) * np.sqrt(252))
     dd = np.sqrt(np.mean(np.minimum(r, 0) ** 2))
-    assert sortino(r) == pytest.approx(r.mean() / dd * np.sqrt(252))
+    assert sortino(r, 0.0) == pytest.approx(r.mean() / dd * np.sqrt(252))
     # Pico 1.1*0.95*1.02 → valle tras −10%: drawdown = (0.95*0.9 desde 1.1) …
     pico = 1.1
     valle = 1.1 * 0.95 * 1.02 * 0.9
@@ -101,5 +101,5 @@ def test_resumen_claves():
 
 def test_sharpe_con_tasa_libre_de_riesgo():
     r = pd.Series([0.01, -0.005, 0.002, 0.004])
-    ex = r - 0.02 / 252
+    ex = r - (1.02 ** (1 / 252) - 1)
     assert sharpe(r, rf_anual=0.02) == pytest.approx(ex.mean() / ex.std(ddof=1) * np.sqrt(252))

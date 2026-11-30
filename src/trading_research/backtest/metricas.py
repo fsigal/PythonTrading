@@ -4,9 +4,10 @@ Convenciones (a confirmar contra R, ver docs/decisiones.md):
   * 252 sesiones por año.
   * CAGR geométrico: (Π(1+r))^(252/n) − 1.
   * Volatilidad: desvío estándar muestral (n − 1) × √252.
-  * Sharpe: media diaria en exceso / desvío diario × √252; tasa libre de
-    riesgo 0 por defecto (parámetro rf_anual).
-  * Sortino: media diaria × 252 / (√(mean(min(r,0)²)) × √252), umbral 0.
+  * Sharpe: √252 · media(r − rf_d) / desvío(r − rf_d), con
+    rf_d = (1 + rf_anual)^(1/252) − 1. rf_anual = 3% reproduce exactamente los
+    Sharpe de V2.2 (inferido de los resultados, no confirmado en el código R).
+  * Sortino: √252 · media(r − rf_d) / √(mean(min(r − rf_d, 0)²)).
   * Calmar: CAGR / |drawdown máximo|.
   * Turnover anual: suma del turnover diario × 252 / n.
 """
@@ -16,6 +17,11 @@ import numpy as np
 import pandas as pd
 
 SESIONES_ANIO = 252
+RF_ANUAL_DEFECTO = 0.03
+
+
+def rf_diaria(rf_anual: float) -> float:
+    return (1.0 + rf_anual) ** (1.0 / SESIONES_ANIO) - 1.0
 
 
 def _validar(r: pd.Series) -> np.ndarray:
@@ -40,15 +46,14 @@ def volatilidad_anual(r) -> float:
     return float(np.std(_validar(r), ddof=1) * np.sqrt(SESIONES_ANIO))
 
 
-def sharpe(r, rf_anual: float = 0.0) -> float:
-    """rf_anual se descuenta como rf_anual / 252 por sesión."""
-    x = _validar(r) - rf_anual / SESIONES_ANIO
+def sharpe(r, rf_anual: float = RF_ANUAL_DEFECTO) -> float:
+    x = _validar(r) - rf_diaria(rf_anual)
     sd = np.std(x, ddof=1)
     return float(np.mean(x) / sd * np.sqrt(SESIONES_ANIO)) if sd > 0 else float("nan")
 
 
-def sortino(r, rf_anual: float = 0.0) -> float:
-    x = _validar(r) - rf_anual / SESIONES_ANIO
+def sortino(r, rf_anual: float = RF_ANUAL_DEFECTO) -> float:
+    x = _validar(r) - rf_diaria(rf_anual)
     dd = np.sqrt(np.mean(np.minimum(x, 0.0) ** 2))
     return float(np.mean(x) / dd * np.sqrt(SESIONES_ANIO)) if dd > 0 else float("nan")
 
@@ -68,7 +73,7 @@ def calmar(r) -> float:
     return cagr(r) / abs(mdd) if mdd < 0 else float("nan")
 
 
-def resumen(resultado: pd.DataFrame) -> dict:
+def resumen(resultado: pd.DataFrame, rf_anual: float = RF_ANUAL_DEFECTO) -> dict:
     """Métricas de un DataFrame devuelto por backtest.ejecutar."""
     r = resultado["r_estrategia"]
     return {
@@ -78,8 +83,9 @@ def resumen(resultado: pd.DataFrame) -> dict:
         "retorno_acumulado": retorno_acumulado(r),
         "cagr": cagr(r),
         "volatilidad": volatilidad_anual(r),
-        "sharpe": sharpe(r),
-        "sortino": sortino(r),
+        "sharpe": sharpe(r, rf_anual),
+        "sortino": sortino(r, rf_anual),
+        "rf_anual": rf_anual,
         "calmar": calmar(r),
         "drawdown_maximo": drawdown_maximo(r),
         "exposicion_media": float(resultado["posicion"].mean()),

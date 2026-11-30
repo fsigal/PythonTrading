@@ -15,9 +15,10 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `evaluacion` | QLIKE y prueba unilateral H0: E(d_t) ≤ 0 con varianza HAC Newey-West. |
 | `senales` | Moving Average Crossover y Buy & Hold. |
 | `backtest` | Motor diario (posición con un día de rezago, costos, slippage, turnover) y métricas: CAGR, volatilidad, Sharpe, Sortino, Calmar, drawdown máximo. |
+| `validacion` | Walk-forward anual con ventana expansiva para elegir parámetros de MAC (reproduce V2.2). |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
 
-Pendiente: walk-forward genérico de selección de parámetros,
+Pendiente:
 ampliación a acciones de la NYSE.
 
 ## Uso
