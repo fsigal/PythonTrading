@@ -45,3 +45,20 @@ máxima de NLL entre ellos fue 4e-11.
   2022-12-31 (3.272 filas). Las 951 filas posteriores no se cargan ni se analizan.
 - No se ejecutó C02 sobre datos reales. Correrlo sobre desarrollo/validación es
   exploratorio y requiere decisión explícita.
+
+## 2026-11-30 — Varianza inicial y primera corrida de C02
+
+- Confirmado por el usuario: R usa la varianza muestral de la ventana. Se adopta
+  `np.var(..., ddof=1)`, equivalente a `var()` de R (n − 1).
+- Corrida **exploratoria** de C02 sobre SPY 2010–2022 autorizada por el usuario
+  (`scripts/correr_c02.py`). Pronósticos desde 2013-12-24 (tras la primera
+  ventana de 1.000 retornos), 109 reestimaciones GARCH.
+
+| Tramo | T | d̄ (EWMA − GARCH) | t HAC | p unilateral | ¿Rechaza H0 al 5%? |
+|---|---|---|---|---|---|
+| Total 2013-12 a 2022 | 2.271 | 0,0755 | 2,88 | 0,002 | Sí |
+| Desarrollo 2013-12 a 2019 | 1.515 | 0,0895 | 2,62 | 0,004 | Sí |
+| Validación 2020–2022 | 756 | 0,0473 | 1,25 | 0,106 | No |
+
+No es evidencia confirmatoria: ambos tramos ya fueron observados en el
+proyecto en R. Los bloqueos B01–B06 siguen abiertos.

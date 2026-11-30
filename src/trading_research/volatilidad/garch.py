@@ -121,13 +121,13 @@ def estimar(
     """Estima GARCH(1,1) por MV gaussiana con BFGS desde varios puntos iniciales.
 
     h1: varianza asignada a la primera observación. Si es None se usa la
-        varianza muestral (ddof=0) de r. Para la réplica sintética V12.39 debe
+        varianza muestral de r con n − 1, como var() de R. Para la réplica sintética V12.39 debe
         pasarse h1 = 1e-4.
     Fail-closed: si ningún punto inicial converge, lanza EstimacionFallidaError.
     """
     r = _validar_serie(r)
     if h1 is None:
-        h1 = float(np.var(r))
+        h1 = float(np.var(r, ddof=1))
     if max_iter < 1:
         raise ValueError("max_iter debe ser positivo.")
 

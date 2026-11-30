@@ -5,7 +5,7 @@ h_t usando solo r[0..t-1]:
   * GARCH(1,1): parámetros estimados con las últimas `ventana` observaciones,
     reestimados cada `cada` sesiones. Entre reestimaciones se mantienen los
     parámetros y la varianza se filtra sobre la ventana móvil más reciente.
-  * EWMA λ=0,94: misma ventana móvil, inicializada con la varianza muestral
+  * EWMA λ=0,94: misma ventana móvil, inicializada con la varianza muestral (n − 1, como var() de R)
     de la ventana.
 
 Este módulo NO verifica el segmento de los datos: recibe la serie que ya pasó
@@ -40,7 +40,7 @@ def pronosticos_c02(
     ultima_estimacion = None
     for t in range(ventana, n):
         win = valores[t - ventana:t]
-        h1 = float(np.var(win))
+        h1 = float(np.var(win, ddof=1))
         if params is None or (t - ultima_estimacion) >= cada:
             params = garch.estimar(win, h1=h1).parametros
             ultima_estimacion = t
