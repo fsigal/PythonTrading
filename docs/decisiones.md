@@ -129,3 +129,17 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   cambia: CAGR 3,60%, volatilidad 14,28%, Sharpe 0,113, drawdown −29,11%.
 - Única convención que sigue siendo inferida: la conversión diaria de rf y la
   exclusión del calentamiento en el Sharpe de entrenamiento.
+
+## 2026-11-30 — Paso 2: motor de sección cruzada (sin datos reales todavía)
+
+- Plan e hipótesis registradas en `docs/plan_paso2_seccion_cruzada.md`.
+- Módulo `seccion_cruzada`: rebalanceo al cierre de la primera sesión del mes con
+  señal y elegibilidad calculadas hasta la sesión anterior; equiponderado, solo
+  largos; costos 15 pb sobre Σ|Δw|.
+- Deslistados: retorno hasta el último precio × (1 + retorno de deslistado),
+  −30% por defecto (Shumway 1997), sobreescribible por ticker (p. ej. 0 para
+  fusiones en efectivo). El valor pasa a efectivo hasta el siguiente rebalanceo.
+  **Regla a confirmar y a someter a sensibilidad.**
+- La descarga de EODHD nunca pide fechas desde 2023; el `Panel` rechaza fechas
+  bloqueadas.
+- Probado solo con datos sintéticos (incluye una quiebra y una señal sembrada).
