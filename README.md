@@ -18,9 +18,19 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `validacion` | Walk-forward anual con ventana expansiva para elegir parámetros de MAC (reproduce V2.2). |
 | `seccion_cruzada` | Paso 2: universo con deslistadas, señales (momentum, baja volatilidad, momentum ajustado, reversión), backtest mensual con costos y deslistados, alfa HAC, carteras aleatorias y Sharpe deflactado. Ver `docs/plan_paso2_seccion_cruzada.md`. |
 | `riesgo` | Paso 3: volatility targeting sobre SPY (exposición por volatilidad pronosticada, financiación del apalancamiento, bootstrap de ΔSharpe, Sharpe deflactado diario). Ver `docs/resultados_paso3.md`. |
+| `paper_trading` | Motor diario: recomendación de exposición a SPY con la regla V1, registro prospectivo encadenado por hash y cartera simulada contra Buy & Hold. Ver `docs/plan_paper_trading.md`. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
 
 Pendiente: descargar el universo NYSE de EODHD (`scripts/correr_paso2.py --descargar`, requiere `EODHD_API_TOKEN`) y correr las hipótesis del paso 2.
+
+## Motor diario (paper trading)
+
+```bash
+EODHD_API_TOKEN=... python scripts/motor_diario.py --salida /ruta/reportes
+```
+
+Corre después del cierre; agrega la recomendación a `registro/paper_trading/` y
+escribe `reporte.md`, `estado.json` y `diario.csv`. Sin dinero real ni broker.
 
 ## Uso
 

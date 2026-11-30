@@ -183,3 +183,22 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
 - Los tramos 2014–2022 quedan **usados** para volatility targeting sobre SPY.
 - Test 2023+ y cuarentena sin abrir. Datos posteriores al 16/10/2026 reservados
   como muestra independiente futura.
+
+## 2026-11-30 — Motor diario y paper trading de V1
+
+- Aprobado por el usuario: motor diario de recomendaciones con paper trading de
+  la regla V1 (EWMA, tope 1). Plan en `docs/plan_paper_trading.md`.
+- Gobernanza: nuevo indicador `paper_trading = ENABLED`. Siguen
+  `signal_eligible = False` y `broker_execution = DISABLED`: no hay dinero real
+  ni broker.
+- **Decisión del usuario sobre el calentamiento:** leer los últimos 100
+  retornos anteriores al 17/10/2026 (cierres desde el 26/05/2026, dentro del
+  test bloqueado y la cuarentena) solo como insumo de la EWMA, para que el
+  pronóstico sea el mismo que en el backtest desde el primer día. No se calcula
+  ninguna métrica sobre ese tramo. Alternativa descartada: usar solo datos
+  desde el 17/10/2026 (el valor inicial habría pesado 18% al arrancar).
+- El módulo `datos.prospectivo` nunca pide fechas anteriores al 26/05/2026 y
+  conserva exactamente los 101 cierres previos al 17/10/2026. `cargar_eodhd`
+  sigue bloqueando todo desde 2023.
+- Registro prospectivo en `registro/paper_trading/recomendaciones.jsonl`
+  (cadena de hashes, sin precios de EODHD).
