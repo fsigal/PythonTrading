@@ -1,7 +1,7 @@
 # Paso 5 — Señal de rendimiento por dividendos
 
-Estado: **propuesto, sin correr** (30/11/2026). Se registra antes de mirar ningún
-resultado de la señal.
+Estado: **aprobado por el usuario el 30/11/2026, antes de calcular la señal**.
+Se registró antes de mirar ningún resultado de la señal.
 
 ## 1. Pregunta
 
