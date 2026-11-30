@@ -17,6 +17,7 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `backtest` | Motor diario (posición con un día de rezago, costos, slippage, turnover) y métricas: CAGR, volatilidad, Sharpe, Sortino, Calmar, drawdown máximo. |
 | `validacion` | Walk-forward anual con ventana expansiva para elegir parámetros de MAC (reproduce V2.2). |
 | `seccion_cruzada` | Paso 2: universo con deslistadas, señales (momentum, baja volatilidad, momentum ajustado, reversión), backtest mensual con costos y deslistados, alfa HAC, carteras aleatorias y Sharpe deflactado. Ver `docs/plan_paso2_seccion_cruzada.md`. |
+| `riesgo` | Paso 3: volatility targeting sobre SPY (exposición por volatilidad pronosticada, financiación del apalancamiento, bootstrap de ΔSharpe, Sharpe deflactado diario). Ver `docs/resultados_paso3.md`. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
 
 Pendiente: descargar el universo NYSE de EODHD (`scripts/correr_paso2.py --descargar`, requiere `EODHD_API_TOKEN`) y correr las hipótesis del paso 2.

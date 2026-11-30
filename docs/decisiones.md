@@ -171,3 +171,15 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   debajo de SPY. No pasa. Detalle en `docs/resultados_paso2.md`.
 - El segmento 2016–2022 queda **usado** para H2; cualquier variante nueva de baja
   volatilidad ya no tiene validación limpia en este universo.
+
+## 2026-11-30 — Paso 3: volatility targeting sobre SPY
+
+- Hipótesis registradas antes de correr en `docs/plan_paso3_gestion_riesgo.md`
+  (cuatro variantes: EWMA/GARCH × tope 1/1,5; objetivo 15%, banda 0,10).
+- Corrida única sobre desarrollo 2014–2019 y validación 2020–2022, ambos ya
+  observados. **Ninguna variante es candidata**: bajan el drawdown (validación
+  −18% vs −34%) pero no mejoran el Sharpe; DSR (N = 4) entre 0,81 y 0,90.
+  Detalle en `docs/resultados_paso3.md`.
+- Los tramos 2014–2022 quedan **usados** para volatility targeting sobre SPY.
+- Test 2023+ y cuarentena sin abrir. Datos posteriores al 16/10/2026 reservados
+  como muestra independiente futura.
