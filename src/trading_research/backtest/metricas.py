@@ -5,8 +5,9 @@ Convenciones (a confirmar contra R, ver docs/decisiones.md):
   * CAGR geométrico: (Π(1+r))^(252/n) − 1.
   * Volatilidad: desvío estándar muestral (n − 1) × √252.
   * Sharpe: √252 · media(r − rf_d) / desvío(r − rf_d), con
-    rf_d = (1 + rf_anual)^(1/252) − 1. rf_anual = 3% reproduce exactamente los
-    Sharpe de V2.2 (inferido de los resultados, no confirmado en el código R).
+    rf_d = (1 + rf_anual)^(1/252) − 1. rf_anual = 3% constante (confirmado por
+    el usuario); la conversión a diaria es inferida y reproduce exactamente los
+    Sharpe de V2.2.
   * Sortino: √252 · media(r − rf_d) / √(mean(min(r − rf_d, 0)²)).
   * Calmar: CAGR / |drawdown máximo|.
   * Turnover anual: suma del turnover diario × 252 / n.

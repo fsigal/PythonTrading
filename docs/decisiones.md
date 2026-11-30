@@ -115,3 +115,8 @@ Confirmado por esas capturas:
 
 Las diferencias restantes son compatibles con el cambio de proveedor de datos
 (V2.2 es anterior a EODHD).
+
+## 2026-11-30 — Tasa libre de riesgo confirmada
+
+- El usuario confirmó que R usaba rf = 3% anual constante por defecto. Sigue
+  siendo inferida la conversión a diaria, (1,03)^(1/252) − 1, y también la grilla.

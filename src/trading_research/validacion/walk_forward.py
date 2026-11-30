@@ -12,7 +12,7 @@ años queda incluido.
 Supuestos sin confirmar contra R (ver docs/decisiones.md):
   * La grilla de combinaciones. La grilla por defecto reproduce las
     selecciones y métricas de V2.2; agregar rápida = 10 cambia 2021–2022.
-  * rf = 3% anual (ver backtest.metricas).
+  * Conversión diaria de rf (el 3% anual está confirmado; ver backtest.metricas).
   * El Sharpe de entrenamiento se mide desde el primer día con la media lenta
     completa (se excluye el período de calentamiento sin exposición).
   * Empates: gana la primera combinación de la grilla.
