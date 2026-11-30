@@ -13,9 +13,11 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `datos` | Carga del snapshot EODHD, controles fail-closed, SHA256 y **bloqueo de muestras** (todo dato desde 01/01/2023 se descarta al leer; pedir esos segmentos lanza error). |
 | `volatilidad` | EWMA (λ = 0,94), GARCH(1,1) por MV gaussiana con BFGS y 3 puntos iniciales, pronósticos walk-forward C02 (ventana 1.000, reestimación cada 21 sesiones). |
 | `evaluacion` | QLIKE y prueba unilateral H0: E(d_t) ≤ 0 con varianza HAC Newey-West. |
+| `senales` | Moving Average Crossover y Buy & Hold. |
+| `backtest` | Motor diario (posición con un día de rezago, costos, slippage, turnover) y métricas: CAGR, volatilidad, Sharpe, Sortino, Calmar, drawdown máximo. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
 
-Pendiente: motor de backtesting y métricas financieras, walk-forward genérico,
+Pendiente: walk-forward genérico de selección de parámetros,
 ampliación a acciones de la NYSE.
 
 ## Uso

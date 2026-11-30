@@ -62,3 +62,23 @@ máxima de NLL entre ellos fue 4e-11.
 
 No es evidencia confirmatoria: ambos tramos ya fueron observados en el
 proyecto en R. Los bloqueos B01–B06 siguen abiertos.
+
+## 2026-11-30 — Motor de backtesting y métricas
+
+- Módulos `senales` (MAC, Buy & Hold) y `backtest` (motor y métricas). La señal
+  de t se aplica al retorno de t+1; el costo (costo + slippage, en pb) se cobra
+  sobre el turnover. Retornos simples del precio ajustado, efectivo sin
+  rendimiento, 252 sesiones por año.
+- Control contra R, Buy & Hold SPY 2015–2022 (V2.2):
+
+| Métrica | R (V2.2) | Python (EODHD) |
+|---|---|---|
+| CAGR | 10,10% | 10,08% |
+| Drawdown máximo | −33,7% | −33,72% |
+| Sharpe (rf = 0) | 0,450 | 0,609 |
+
+  CAGR y drawdown coinciden (la diferencia de CAGR puede venir del proveedor:
+  V2.2 es anterior a EODHD). El Sharpe no coincide: R probablemente descuenta
+  una tasa libre de riesgo o usa otra fórmula. **Pendiente de confirmar.**
+- La selección walk-forward de MAC de V2.2 (CAGR 3,61%) todavía no está
+  portada: requiere conocer la regla de selección de parámetros.
