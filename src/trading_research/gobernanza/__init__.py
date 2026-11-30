@@ -12,6 +12,8 @@ ESTADO_OPERATIVO = MappingProxyType({
     "operational_authorized": False,
     "signal_eligible": False,
     "broker_execution": "DISABLED",
+    # Motor diario simulado (sin dinero real ni broker). Decisión 2026-11-30.
+    "paper_trading": "ENABLED",
 })
 
 
