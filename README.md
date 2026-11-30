@@ -1,0 +1,37 @@
+# trading-research (Python)
+
+Migración a Python del framework de investigación cuantitativa desarrollado en R
+(SPY, validación walk-forward, candidato C02 GARCH(1,1) vs. EWMA).
+
+**Estado operativo:** ninguna estrategia está autorizada para operar.
+`signal_eligible = FALSE`, `broker_execution = DISABLED` (ver `trading_research.gobernanza`).
+
+## Estructura
+
+| Módulo | Contenido |
+|---|---|
+| `datos` | Carga del snapshot EODHD, controles fail-closed, SHA256 y **bloqueo de muestras** (todo dato desde 01/01/2023 se descarta al leer; pedir esos segmentos lanza error). |
+| `volatilidad` | EWMA (λ = 0,94), GARCH(1,1) por MV gaussiana con BFGS y 3 puntos iniciales, pronósticos walk-forward C02 (ventana 1.000, reestimación cada 21 sesiones). |
+| `evaluacion` | QLIKE y prueba unilateral H0: E(d_t) ≤ 0 con varianza HAC Newey-West. |
+| `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
+
+Pendiente: motor de backtesting y métricas financieras, walk-forward genérico,
+ampliación a acciones de la NYSE.
+
+## Uso
+
+```bash
+pip install -e ".[dev]"
+pytest                                   # pruebas con datos sintéticos
+TR_EODHD_CSV=/ruta/al/snapshot.csv pytest   # además verifica el snapshot real
+```
+
+Los datos de EODHD **no se versionan** (licencia de uso personal). El repositorio
+guarda solo su huella SHA256 en `tests/test_datos.py`.
+
+## Independencia respecto de R
+
+GARCH y EWMA se escribieron a partir de las fórmulas del documento del proyecto,
+sin consultar el código R. La única información de R utilizada son los
+resultados numéricos publicados de V12.39/V12.41B, que se usan como valores de
+comparación. Ver `docs/decisiones.md`.

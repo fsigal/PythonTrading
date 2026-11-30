@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+# Datos de proveedores: no se versionan (licencia de uso personal). Se versiona solo su SHA256.
+data/
+*.parquet
