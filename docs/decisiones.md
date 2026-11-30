@@ -163,3 +163,11 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   conservan.
 - Cobertura de deslistadas posiblemente incompleta en 2000–2002 (pocas bajas en
   la burbuja puntocom): riesgo residual de sesgo de supervivencia al inicio.
+
+## 2026-11-30 — Validación del paso 2
+
+- Validación 2016–2022 de H2 (baja volatilidad 252 d, decil), corrida una vez
+  con autorización del usuario. Alfa vs equiponderado 2,5%/año, t = 0,75; por
+  debajo de SPY. No pasa. Detalle en `docs/resultados_paso2.md`.
+- El segmento 2016–2022 queda **usado** para H2; cualquier variante nueva de baja
+  volatilidad ya no tiene validación limpia en este universo.

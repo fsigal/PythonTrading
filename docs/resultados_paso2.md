@@ -59,3 +59,23 @@ mucho más costo; la comparación justa es contra el universo equiponderado.)
 - Datos ajustados de EODHD con errores frecuentes en deslistadas (ver
   `docs/decisiones.md`); las reglas de limpieza son fijas pero imperfectas.
 - Cobertura de deslistadas posiblemente incompleta en 2000–2002.
+
+# Validación 2016–2022 (corrida única, autorizada por el usuario el 30/11/2026)
+
+Solo H2 (baja volatilidad, 252 días, decil), parámetros fijados en desarrollo.
+
+| Cartera | CAGR | Volatilidad | Sharpe | Drawdown máx. |
+|---|---|---|---|---|
+| SPY Buy & Hold | 11,6% | — | 0,56 | −23,8% |
+| Universo equiponderado | 8,1% | 20,4% | 0,34 | −32,0% |
+| H2 baja volatilidad | 8,7% | 14,7% | 0,44 | −26,3% |
+
+- Alfa contra el universo: +2,5% anual, **t-HAC = 0,75** (criterio: ≥ 2). **No pasa.**
+- Supera a las 1.000 carteras aleatorias (percentil 100), pero esas pagan
+  mucho más costo por rotación; no alcanza.
+- Queda **por debajo de SPY** en CAGR y en Sharpe.
+
+**Conclusión:** ninguna de las cuatro hipótesis registradas pasa a candidata. H2
+reduce la volatilidad y el drawdown, como predice la literatura, pero su ventaja
+de retorno ajustado no se sostiene fuera de la muestra de desarrollo con un
+margen estadísticamente distinguible. El test bloqueado 2023–2026 no se abre.
