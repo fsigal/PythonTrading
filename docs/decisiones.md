@@ -129,3 +129,45 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   cambia: CAGR 3,60%, volatilidad 14,28%, Sharpe 0,113, drawdown −29,11%.
 - Única convención que sigue siendo inferida: la conversión diaria de rf y la
   exclusión del calentamiento en el Sharpe de entrenamiento.
+
+## 2026-11-30 — Paso 2: motor de sección cruzada (sin datos reales todavía)
+
+- Plan e hipótesis registradas en `docs/plan_paso2_seccion_cruzada.md`.
+- Módulo `seccion_cruzada`: rebalanceo al cierre de la primera sesión del mes con
+  señal y elegibilidad calculadas hasta la sesión anterior; equiponderado, solo
+  largos; costos 15 pb sobre Σ|Δw|.
+- Deslistados: retorno hasta el último precio × (1 + retorno de deslistado),
+  −30% por defecto (Shumway 1997), sobreescribible por ticker (p. ej. 0 para
+  fusiones en efectivo). El valor pasa a efectivo hasta el siguiente rebalanceo.
+  **Regla a confirmar y a someter a sensibilidad.**
+- La descarga de EODHD nunca pide fechas desde 2023; el `Panel` rechaza fechas
+  bloqueadas.
+- Probado solo con datos sintéticos (incluye una quiebra y una señal sembrada).
+
+## 2026-11-30 — Descarga de EODHD y limpieza del universo
+
+- Plan del usuario: EOD All World (incluye deslistadas). Descarga del 30/11/2026:
+  50.948 acciones ordinarias de EE. UU. (activas y deslistadas), 1999–2022.
+  11.434 pasan el prefiltro (alguna vez precio ≥ US$ 5 y volumen en dólares
+  mediano de 63 días ≥ US$ 2 M); 33.910 no lo pasan y 5.604 no tienen datos.
+  El corte del top 1.000 por liquidez nunca baja de US$ 9 M, así que el
+  prefiltro no deja afuera a nadie que pudiera entrar al universo.
+- **Cambio respecto del plan:** no se filtra por "NYSE" porque EODHD informa la
+  bolsa actual; las empresas que pasaron de la NYSE a OTC antes de deslistarse
+  quedarían afuera (sesgo de supervivencia). El universo es "las 1.000 acciones
+  ordinarias de EE. UU. más líquidas con precio ≥ US$ 5".
+- La calidad del ajustado de EODHD en deslistadas es mala: picos que se
+  revierten, factores de ajuste rotos (saltos ×1.000), códigos `_old` que
+  mezclan dos empresas. Reglas fijas en `datos/limpieza.py`. Las caídas que el
+  precio bruto confirma (Fannie Mae 2008, Bear Stearns 2008, Gulfport 2021) se
+  conservan.
+- Cobertura de deslistadas posiblemente incompleta en 2000–2002 (pocas bajas en
+  la burbuja puntocom): riesgo residual de sesgo de supervivencia al inicio.
+
+## 2026-11-30 — Validación del paso 2
+
+- Validación 2016–2022 de H2 (baja volatilidad 252 d, decil), corrida una vez
+  con autorización del usuario. Alfa vs equiponderado 2,5%/año, t = 0,75; por
+  debajo de SPY. No pasa. Detalle en `docs/resultados_paso2.md`.
+- El segmento 2016–2022 queda **usado** para H2; cualquier variante nueva de baja
+  volatilidad ya no tiene validación limpia en este universo.
