@@ -20,8 +20,9 @@ import numpy as np
 import pandas as pd
 
 from trading_research.datos.universo_eodhd import (
-    CACHE_DEFECTO, armar_paneles, descargar_precios, lista_simbolos,
+    CACHE_DEFECTO, armar_paneles, cargar_guardados, descargar_universo, lista_simbolos,
 )
+from trading_research.datos.limpieza import limpiar
 from trading_research.seccion_cruzada import SENALES, Panel, alfa_hac, sharpe_deflactado
 from trading_research.seccion_cruzada.backtest import (
     backtest_mensual, calcular_elegibles, fechas_rebalanceo, selector_por_senal, selector_universo,
@@ -49,11 +50,22 @@ def combinaciones():
 
 
 def cargar_panel(cache: Path, hasta: str) -> Panel:
-    sims = lista_simbolos(cache)
-    precios = {c: descargar_precios(c, cache) for c in sims["Code"].unique()}
-    aj, br, vo = armar_paneles(precios)
+    """Arma y limpia el panel (con caché en disco), y lo corta en `hasta`."""
+    ruta = cache / "panel_limpio.pkl"
+    if ruta.exists():
+        aj, br, vo, info = pd.read_pickle(ruta)
+    else:
+        aj, br, vo = armar_paneles(cargar_guardados(cache))
+        aj, br, vo, info = limpiar(aj, br, vo, lista_simbolos(cache))
+        pd.to_pickle((aj, br, vo, info), ruta)
+    resumen = {k: v for k, v in info.items() if k != "sin_deslistado"}
+    print("Limpieza:", resumen)
     aj, br, vo = (df.loc[:hasta] for df in (aj, br, vo))
-    return Panel(aj, br, vo)
+    vivos = aj.columns[aj.notna().any().to_numpy()]
+    aj, br, vo = aj[vivos], br[vivos], vo[vivos]
+    # Tramos cortados por error de datos: no son deslistados.
+    override = pd.Series(0.0, index=[c for c in info["sin_deslistado"] if c in vivos])
+    return Panel(aj, br, vo, retorno_deslistado=override)
 
 
 def correr(panel: Panel, periodo: tuple[str, str], combos, n_aleatorias: int) -> list[dict]:
@@ -83,11 +95,7 @@ def main() -> None:
     a = ap.parse_args()
 
     if a.descargar:
-        sims = lista_simbolos(a.cache, refrescar=True)
-        for i, c in enumerate(sims["Code"].unique()):
-            descargar_precios(c, a.cache)
-            if i % 250 == 0:
-                print(f"{i}/{sims['Code'].nunique()}")
+        descargar_universo(lista_simbolos(a.cache), a.cache)
         return
 
     a.salida.mkdir(parents=True, exist_ok=True)

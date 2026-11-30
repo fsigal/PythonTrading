@@ -137,8 +137,32 @@ def test_filtro_simbolos_y_paneles_sin_fechas_bloqueadas():
         {"Code": "BBB", "Exchange": "NASDAQ", "Type": "Common Stock"},
         {"Code": "CCC", "Exchange": "NYSE", "Type": "ETF"},
     ]
-    assert filtrar_simbolos(sims, True)["Code"].tolist() == ["AAA"]
+    assert filtrar_simbolos(sims, True)["Code"].tolist() == ["AAA", "BBB"]  # todas las bolsas, solo ordinarias
     df = pd.DataFrame({"date": pd.to_datetime(["2022-12-30", "2023-01-03"]), "close": [10, 11],
                        "adjusted_close": [9, 10], "volume": [100, 100]})
     aj, br, vo = armar_paneles({"AAA": df})
     assert aj.index.max() == pd.Timestamp("2022-12-30")
+
+
+def test_limpieza_picos_y_huecos():
+    from trading_research.datos.limpieza import partir_por_huecos, quitar_picos
+    f = pd.bdate_range("2005-01-03", periods=300)
+    p = pd.DataFrame({"A": np.linspace(10, 12, 300), "B": np.linspace(20, 22, 300)}, index=f)
+    p.iloc[100, 0] = 1000.0  # pico ×100 que se revierte
+    limpio, k = quitar_picos(p)
+    assert k == 1 and np.isnan(limpio.iloc[100, 0]) and limpio["B"].notna().all()
+    q = p.copy(); q.iloc[120:200, 1] = np.nan  # hueco de 80 sesiones
+    (partido,) = partir_por_huecos(q)
+    assert set(partido.columns) == {"A", "B", "B#2"}
+    assert partido["B"].last_valid_index() == f[119] and partido["B#2"].first_valid_index() == f[200]
+
+
+def test_corte_de_nivel_distingue_error_de_ajuste_de_quiebra():
+    from trading_research.datos.limpieza import cortes_de_nivel, partir_en
+    f = pd.bdate_range("2005-01-03", periods=10)
+    aj = pd.DataFrame({"ERR": [300.0] * 5 + [0.2] * 5, "QUIEBRA": [30.0] * 5 + [2.0] * 5}, index=f)
+    br = pd.DataFrame({"ERR": [12.0] * 10, "QUIEBRA": [30.0] * 5 + [2.0] * 5}, index=f)
+    c = cortes_de_nivel(aj, br)
+    assert c["ERR"].sum() == 1 and c["QUIEBRA"].sum() == 0
+    a2, _, _, sin_desl = partir_en(aj, br, br.copy(), c)
+    assert set(a2.columns) == {"ERR", "ERR~2", "QUIEBRA"} and sin_desl == ["ERR"]
