@@ -1,6 +1,6 @@
 # Paso 7 — Efectos de calendario sobre el índice S&P 500
 
-Estado: **borrador, pendiente de visto bueno del usuario.** No se calculó ninguna
+Estado: **aprobado por el usuario el 01/12/2026 ("Sí, aprobalo"), antes de correr.** No se calculó ninguna
 regla ni retorno por fecha del calendario. Lo único que se miró de los datos es
 su disponibilidad y calidad (sección 2).
 
