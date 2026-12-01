@@ -213,3 +213,14 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   de que el motor funciona, no evidencia prospectiva.
 - `datos.prospectivo.INICIOS_AUTORIZADOS` lista los inicios permitidos; hoy solo
   el 17/10/2026.
+
+## 2026-12-01 — Fuente de datos de balances (paso 8)
+
+- Relevamiento del 30/11/2026: EODHD Fundamentals (US$ 59,99/mes, sin precios)
+  no tiene balances de empresas deslistadas antes de 2018, lo que mete sesgo de
+  supervivencia en el desarrollo 2001–2015. SimFin no documenta deslistadas ni
+  fechas de presentación. Sharadar Bundle (US$ 69/mes, historia completa) tiene
+  balances desde 1998, deslistadas y dimensión "tal como se presentó" (ARQ/ART)
+  indexada a la fecha del 10-Q/10-K.
+- Recomendación: Sharadar Bundle. El usuario pausó el 30/11 y retomó el 01/12;
+  plan en `docs/plan_paso8_balances.md`, pendiente de aprobación. Nada comprado.
