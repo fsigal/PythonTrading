@@ -25,12 +25,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .particiones import PRIMERA_FECHA_BLOQUEADA
+from .particiones import PRIMERA_FECHA_BLOQUEADA, limite_lectura
 
 URL_BASE = "https://api.sharadar.com/v1.0"
 CACHE_DEFECTO = Path("data/sharadar")
 TABLAS = ("tickers", "stocks", "fundamentals", "actions", "daily")
 ULTIMA_FECHA = pd.Timestamp(PRIMERA_FECHA_BLOQUEADA) - pd.Timedelta(days=1)
+
+
+def _ultima() -> pd.Timestamp:
+    """Corte vigente: ULTIMA_FECHA salvo apertura autorizada (paso 9)."""
+    return pd.Timestamp(limite_lectura())
 
 # Categorías de `tickers` que cuentan como acción ordinaria de EE. UU. (plan, sección 3).
 CATEGORIAS_ORDINARIAS = ("Domestic Common Stock", "Domestic Common Stock Primary Class")
@@ -125,15 +130,15 @@ def _leer(ruta: Path, columnas: list[str] | None = None, filtro=None,
 
 def _corte(df: pd.DataFrame, col: str, desde: str | None = None) -> pd.DataFrame:
     df[col] = pd.to_datetime(df[col])
-    m = df[col] <= ULTIMA_FECHA
+    m = df[col] <= _ultima()
     if desde is not None:
         m &= df[col] >= pd.Timestamp(desde)
     return df.loc[m]
 
 
 def verificar_corte(df: pd.DataFrame, col: str) -> None:
-    if len(df) and pd.to_datetime(df[col]).max() > ULTIMA_FECHA:
-        raise PermissionError(f"Hay datos posteriores a {ULTIMA_FECHA.date()} en {col}: bloqueado (B04).")
+    if len(df) and pd.to_datetime(df[col]).max() > _ultima():
+        raise PermissionError(f"Hay datos posteriores a {_ultima().date()} en {col}: bloqueado (B04).")
 
 
 def cargar_tickers(cache: Path = CACHE_DEFECTO) -> pd.DataFrame:
