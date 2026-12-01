@@ -1,6 +1,6 @@
 # Paso 8 — Señales con datos de balances (valor y rentabilidad)
 
-Estado: **borrador, pendiente de aprobación del usuario (01/12/2026)**.
+Estado: **aprobado por el usuario el 01/12/2026, antes de descargar los datos**.
 Se registra antes de comprar los datos y de mirar ningún resultado.
 
 ## 1. Pregunta

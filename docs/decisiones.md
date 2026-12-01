@@ -223,4 +223,4 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   balances desde 1998, deslistadas y dimensión "tal como se presentó" (ARQ/ART)
   indexada a la fecha del 10-Q/10-K.
 - Recomendación: Sharadar Bundle. El usuario pausó el 30/11 y retomó el 01/12;
-  plan en `docs/plan_paso8_balances.md`, pendiente de aprobación. Nada comprado.
+  plan en `docs/plan_paso8_balances.md`, aprobado el 01/12 antes de descargar datos. El usuario contrató Sharadar Bundle.
