@@ -19,6 +19,7 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `seccion_cruzada` | Paso 2: universo con deslistadas, señales (momentum, baja volatilidad, momentum ajustado, reversión), backtest mensual con costos y deslistados, alfa HAC, carteras aleatorias y Sharpe deflactado. Ver `docs/plan_paso2_seccion_cruzada.md`. |
 | `seccion_cruzada.dividendos` | Paso 5: rendimiento por dividendos 12 meses (sin anticipación, splits, especiales). Resultado negativo en desarrollo, ver `docs/resultados_paso5.md`. |
 | `sectores`, `seccion_cruzada.industrias` | Paso 6: momentum entre 9 sectores (SPDR + Fidelity Select antes de 1999) e industrias estadísticas por correlación. Ninguna hipótesis pasa desarrollo, ver `docs/resultados_paso6.md`. |
+| `calendario` | Paso 7: cambio de mes, noviembre–abril y vísperas de feriado sobre SPY. El efecto de cambio de mes existe pero no cubre los costos; ninguna regla pasa desarrollo, ver `docs/resultados_paso7.md`. |
 | `riesgo` | Paso 3: volatility targeting sobre SPY (exposición por volatilidad pronosticada, financiación del apalancamiento, bootstrap de ΔSharpe, Sharpe deflactado diario). Ver `docs/resultados_paso3.md`. |
 | `paper_trading` | Motor diario: recomendación de exposición a SPY con la regla V1, registro prospectivo encadenado por hash y cartera simulada contra Buy & Hold. Ver `docs/plan_paper_trading.md`. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
