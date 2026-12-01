@@ -1,6 +1,6 @@
 # Paso 6 — Momentum por sector e industria
 
-Estado: **borrador, pendiente de aprobación del usuario.** No se calculó ninguna
+Estado: **aprobado por el usuario el 01/12/2026 ("tal como está"), antes de calcular ninguna
 señal ni retorno de estrategia. Lo único que se miró de los datos es la calidad
 de los sustitutos (sección 2.1), sin ninguna regla de inversión.
 
