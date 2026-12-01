@@ -41,8 +41,8 @@ Lectura:
   de feriado (C3) suma operaciones que cuestan más de lo que rinden.
 - **C2:** iguala el Sharpe de SPY con la mitad del drawdown, pero el efecto no
   es significativo (t 1,28) y noviembre–abril no es la mejor ventana de seis
-  meses: queda tercera de 12 (octubre–marzo 0,60, septiembre–febrero 0,49…
-  mayo–octubre 0,14).
+  meses: queda segunda de 12 (octubre–marzo 0,60; diciembre–mayo 0,57; la peor,
+  abril–septiembre, 0,14).
 
 ## 3. Diagnósticos
 
