@@ -22,7 +22,7 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `calendario` | Paso 7: cambio de mes, noviembre–abril y vísperas de feriado sobre SPY. El efecto de cambio de mes existe pero no cubre los costos; ninguna regla pasa desarrollo, ver `docs/resultados_paso7.md`. |
 | `datos.sharadar`, `seccion_cruzada.balances` | Paso 8: tablas de Sharadar (key en `SHARADAR_API_KEY`, corte duro 2022) y señales point-in-time de balances: EBIT/EV, ganancia bruta/activos y su combinación. Plan en `docs/plan_paso8_balances.md`; script `scripts/correr_paso8.py`. |
 | `riesgo` | Paso 3: volatility targeting sobre SPY (exposición por volatilidad pronosticada, financiación del apalancamiento, bootstrap de ΔSharpe, Sharpe deflactado diario). Ver `docs/resultados_paso3.md`. |
-| `paper_trading` | Motor diario: recomendación de exposición a SPY con la regla V1, registro prospectivo encadenado por hash y cartera simulada contra Buy & Hold. Ver `docs/plan_paper_trading.md`. |
+| `paper_trading` | Motor diario: recomendación de la cartera 60/40 (SPY/IEF) con la regla V1 (por defecto; `--cartera spy` para V1 sobre SPY), registro prospectivo encadenado por hash y cartera simulada contra Buy & Hold. Ver `docs/plan_paper_trading.md`. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
 
 Pendiente: descargar el universo NYSE de EODHD (`scripts/correr_paso2.py --descargar`, requiere `EODHD_API_TOKEN`) y correr las hipótesis del paso 2.
