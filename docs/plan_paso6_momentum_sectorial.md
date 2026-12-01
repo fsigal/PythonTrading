@@ -51,6 +51,14 @@ por retornos como en el paso 4. Calidad en el solapamiento 1999–2022 (mensual)
 | Salud | XLV | FSPHX (1985) | 0,76 | 10,3% | −1,4% |
 | Consumo discrecional | XLY | FSRPX (1986-06) | 0,92 | 7,5% | −2,0% |
 
+Control de datos de los fondos (antes de calcular señales): los precios ajustados
+de los Fidelity Select tienen, en algunas distribuciones de fin de año antes de
+1999, una caída de 8–15% seguida de un rebote igual en las 1–3 sesiones
+siguientes (el ajuste de EODHD se aplica un día tarde). Ningún par cae sobre un
+fin de mes, así que no cambia retornos mensuales ni señales; sí infla la
+volatilidad diaria. Por eso **todas las métricas que deciden se calculan con
+retornos mensuales** (meses calendario), no diarios. No se corrige nada a mano.
+
 Los sustitutos siguen peor que en el paso 4 (son fondos activos, no índices),
 sobre todo salud y servicios públicos. Es una limitación declarada: en el
 desarrollo los "sectores" son carteras gestionadas parecidas a los sectores, no
