@@ -124,3 +124,17 @@ Si nada pasa, se documenta como resultado negativo.
   dividendo aporta algo más allá de baja volatilidad.
 - Sensibilidad: costos ×2, sin el filtro de especiales, deslistado 0% y −100%.
 - Cobertura: cantidad de pagadoras por mes y fracción del universo.
+
+## Registro: control de calidad (01/12/2026, antes de calcular la señal)
+
+Resultado del control de la sección 3: cobertura de la API contra dividendos
+implícitos 0,88 en activas y 0,66 en deslistadas (razón 0,75 < 0,80) → **se frenó
+y se consultó**, como dice el plan.
+
+Diagnóstico de la diferencia: el 24% de la suma de dividendos implícitos en
+deslistadas viene de meses con rendimiento implícito > 20% (en activas, 2%), es
+decir, de errores del factor de ajuste de EODHD en deslistadas (p. ej. `WFT~2`),
+no de dividendos que falten en la API. Sin esos meses la cobertura es 0,89 en
+activas y 0,86 en deslistadas (razón 0,97); la mediana API/implícito entre
+pagadoras es 0,95 en ambos grupos y en menos del 0,5% de los meses falta un
+dividendo que el ajuste sí muestra.
