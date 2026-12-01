@@ -138,3 +138,5 @@ no de dividendos que falten en la API. Sin esos meses la cobertura es 0,89 en
 activas y 0,86 en deslistadas (razón 0,97); la mediana API/implícito entre
 pagadoras es 0,95 en ambos grupos y en menos del 0,5% de los meses falta un
 dividendo que el ajuste sí muestra.
+
+Decisión del usuario (01/12/2026, antes de calcular la señal): seguir con desarrollo con el plan sin cambios.
