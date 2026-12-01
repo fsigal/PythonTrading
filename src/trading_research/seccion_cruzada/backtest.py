@@ -23,7 +23,7 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from ..datos.particiones import PRIMERA_FECHA_BLOQUEADA, MuestraBloqueadaError
+from ..datos.particiones import PRIMERA_FECHA_BLOQUEADA, MuestraBloqueadaError, limite_lectura
 from .universo import ReglasUniverso, elegibles
 
 COSTO_DEFECTO = 0.0010
@@ -47,7 +47,7 @@ class Panel:
         idx = self.precio_ajustado.index
         if not isinstance(idx, pd.DatetimeIndex) or not idx.is_monotonic_increasing:
             raise ValueError("El índice debe ser un DatetimeIndex creciente.")
-        if idx.max().date() >= PRIMERA_FECHA_BLOQUEADA:
+        if idx.max().date() > limite_lectura():
             raise MuestraBloqueadaError(
                 f"El panel tiene fechas desde {PRIMERA_FECHA_BLOQUEADA}: segmento bloqueado (B04)."
             )
