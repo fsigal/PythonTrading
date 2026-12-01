@@ -54,17 +54,20 @@ def _valor_en(panel: pd.DataFrame, fechas: pd.Series) -> pd.Series:
 
 def capitalizacion(q: pd.DataFrame, bruto: pd.DataFrame, factor_split: pd.DataFrame,
                    hasta: int) -> pd.Series:
-    """Acciones del último balance llevadas a la fecha `hasta` con los splits
-    ocurridos entre la presentación y `hasta`, por el precio sin ajustar en `hasta`.
-    `factor_split` debe venir completado hacia adelante (ffill).
+    """Capitalización en la fecha `hasta`.
 
-    factor_split F(d) = precio sin ajustar / precio ajustado por splits, así que
-    acciones_hasta = acciones_d × F(d) / F(hasta)."""
+    Sharadar expresa las acciones de la tabla de balances (sharesbas, shareswa) en la
+    base de acciones de HOY: las reexpresa por todos los splits posteriores, igual que
+    la columna `close` de precios. Por eso la capitalización es acciones × precio
+    ajustado solo por splits en `hasta` = acciones × bruto / F(hasta), con
+    F = bruto / cierre ajustado por splits. (Verificado con los datos: NVDA declara
+    ~21.000 millones de acciones en 2006, la base actual tras los splits posteriores.)
+    Usar la base de hoy no filtra información futura en el valor: el producto es la
+    capitalización que existía en `hasta`."""
     acciones = _acciones(q)
-    f_d = _valor_en(factor_split, q["datekey"])
     fila_f = factor_split.iloc[hasta].reindex(q.index)
     fila_p = bruto.iloc[hasta].reindex(q.index)
-    return acciones * f_d / fila_f * fila_p
+    return acciones * fila_p / fila_f
 
 
 def senales_corte(balances: pd.DataFrame, bruto: pd.DataFrame, factor_split: pd.DataFrame,

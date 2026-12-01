@@ -41,13 +41,17 @@ def _paneles():
     return bruto, factor
 
 
-def test_capitalizacion_corrige_splits_entre_presentacion_y_corte():
+def test_capitalizacion_usa_acciones_en_base_actual():
     bruto, factor = _paneles()
-    q = pd.DataFrame({"datekey": [pd.Timestamp("2010-03-01")], "sharesbas": [10.0]}, index=["A"])
-    hasta = bruto.index.get_loc(pd.Timestamp("2010-09-30"))
-    mcap = capitalizacion(q, bruto, factor, hasta)
-    # 10 acciones antes del split = 20 después, a 50 → 1000 (igual que 10 × 100).
-    assert mcap["A"] == pytest.approx(1000.0)
+    # Sharadar reexpresa las acciones por splits posteriores: las 10 acciones
+    # presentadas en marzo (antes del split 2:1) figuran como 20.
+    q = pd.DataFrame({"datekey": [pd.Timestamp("2010-03-01")], "sharesbas": [20.0]}, index=["A"])
+    # Antes del split: 20 × (100 / 2) = 1000 = 10 acciones reales × 100.
+    antes = bruto.index.get_loc(pd.Timestamp("2010-05-31"))
+    assert capitalizacion(q, bruto, factor, antes)["A"] == pytest.approx(1000.0)
+    # Después del split: 20 × 50 = 1000.
+    despues = bruto.index.get_loc(pd.Timestamp("2010-09-30"))
+    assert capitalizacion(q, bruto, factor, despues)["A"] == pytest.approx(1000.0)
 
 
 def test_senales_y_casos_invalidos():
