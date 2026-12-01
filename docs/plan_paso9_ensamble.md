@@ -1,6 +1,6 @@
 # Paso 9 — Ensamble multifactor en la muestra bloqueada 2023–2026
 
-Estado: **borrador, pendiente de aprobación del usuario.** Se registra antes de
+Estado: **aprobado por el usuario el 01/12/2026, antes de leer datos de 2023+.** Se registró antes de
 leer ningún dato posterior al 31/12/2022. Mientras no esté aprobado, el código no
 abre la muestra bloqueada.
 
