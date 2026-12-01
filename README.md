@@ -17,6 +17,7 @@ Migración a Python del framework de investigación cuantitativa desarrollado en
 | `backtest` | Motor diario (posición con un día de rezago, costos, slippage, turnover) y métricas: CAGR, volatilidad, Sharpe, Sortino, Calmar, drawdown máximo. |
 | `validacion` | Walk-forward anual con ventana expansiva para elegir parámetros de MAC (reproduce V2.2). |
 | `seccion_cruzada` | Paso 2: universo con deslistadas, señales (momentum, baja volatilidad, momentum ajustado, reversión), backtest mensual con costos y deslistados, alfa HAC, carteras aleatorias y Sharpe deflactado. Ver `docs/plan_paso2_seccion_cruzada.md`. |
+| `seccion_cruzada.dividendos` | Paso 5: rendimiento por dividendos 12 meses (sin anticipación, splits, especiales). Resultado negativo en desarrollo, ver `docs/resultados_paso5.md`. |
 | `riesgo` | Paso 3: volatility targeting sobre SPY (exposición por volatilidad pronosticada, financiación del apalancamiento, bootstrap de ΔSharpe, Sharpe deflactado diario). Ver `docs/resultados_paso3.md`. |
 | `paper_trading` | Motor diario: recomendación de exposición a SPY con la regla V1, registro prospectivo encadenado por hash y cartera simulada contra Buy & Hold. Ver `docs/plan_paper_trading.md`. |
 | `gobernanza` | Indicadores de estado operativo y bloqueo por defecto. |
