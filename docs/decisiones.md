@@ -213,3 +213,32 @@ Las diferencias restantes son compatibles con el cambio de proveedor de datos
   de que el motor funciona, no evidencia prospectiva.
 - `datos.prospectivo.INICIOS_AUTORIZADOS` lista los inicios permitidos; hoy solo
   el 17/10/2026.
+
+## 2026-12-01 — Fuente de datos de balances (paso 8)
+
+- Relevamiento del 30/11/2026: EODHD Fundamentals (US$ 59,99/mes, sin precios)
+  no tiene balances de empresas deslistadas antes de 2018, lo que mete sesgo de
+  supervivencia en el desarrollo 2001–2015. SimFin no documenta deslistadas ni
+  fechas de presentación. Sharadar Bundle (US$ 69/mes, historia completa) tiene
+  balances desde 1998, deslistadas y dimensión "tal como se presentó" (ARQ/ART)
+  indexada a la fecha del 10-Q/10-K.
+- Recomendación: Sharadar Bundle. El usuario pausó el 30/11 y retomó el 01/12;
+  plan en `docs/plan_paso8_balances.md`, aprobado el 01/12 antes de descargar datos. El usuario contrató Sharadar Bundle.
+
+## 2026-12-01 — Opción 2: cartera final 60/40 + V1
+
+- Tras ~41 pruebas sin ventaja (pasos 2 a 9, muestra 2023–2026 ya usada), el
+  usuario eligió asumir que no hay alfa y quedarse con una cartera de bajo costo
+  que controla caídas.
+- Comparación descriptiva 1998–2022 (`scripts/comparar_opcion2.py`): SPY 7,6%
+  anual / caída máx. −55%; SPY + V1 6,4% / −42% (~8 cambios por año); 60/40
+  6,6% / −33%; 60/40 + V1 6,1% / −26% (~2 cambios por año). Sharpe 0,31–0,36 en
+  todas: no se eligió por Sharpe sino por caída.
+- **El usuario eligió 60/40 + V1.** Regla V1 sin cambios aplicada a un índice
+  60/40 SPY/IEF de pesos fijos diarios; pesos SPY 0,6·w, IEF 0,4·w, efectivo
+  1 − w; rebalanceo cuando cambia w y el primer día hábil de cada mes.
+- El calentamiento autorizado el 30/11 (100 retornos previos al 17/10/2026,
+  solo insumo de la EWMA) se usa también para IEF.
+- Registro nuevo `registro/paper_trading/recomendaciones_6040.jsonl` (regla
+  `V1-6040`). El registro de SPY + V1 queda cerrado con su única entrada.
+- Paso a dinero real: `docs/plan_produccion_6040.md`.

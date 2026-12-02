@@ -88,7 +88,8 @@ def leer_registro(ruta: str | Path) -> list[dict]:
 
 
 def agregar(ruta: str | Path, decision: Decision, huella: str,
-            version_codigo: str | None = None, ahora: datetime | None = None) -> dict | None:
+            version_codigo: str | None = None, ahora: datetime | None = None,
+            regla: str = ID_REGLA, extra: dict | None = None) -> dict | None:
     """Agrega la decisión al registro. Devuelve None si esa fecha ya estaba registrada."""
     ruta = Path(ruta)
     ahora = ahora or datetime.now(timezone.utc)
@@ -99,6 +100,8 @@ def agregar(ruta: str | Path, decision: Decision, huella: str,
         if entradas[-1]["fecha_decision"] == decision.fecha_decision:
             return None
         raise RegistroCorruptoError("La decisión es anterior a la última registrada.")
+    if entradas and entradas[-1]["regla"] != regla:
+        raise RegistroCorruptoError("El registro pertenece a otra regla.")
     fecha = date.fromisoformat(decision.fecha_decision)
     limite = apertura_siguiente_dia_habil(fecha)
     if ahora >= limite:
@@ -109,8 +112,9 @@ def agregar(ruta: str | Path, decision: Decision, huella: str,
     if previa is not None and abs(previa - decision.exposicion_previa) > 1e-12:
         raise ValueError("La decisión no se calculó con la exposición vigente del registro.")
     entrada = {
-        "regla": ID_REGLA,
+        "regla": regla,
         **asdict(decision),
+        **(extra or {}),
         "registrado_en": ahora.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "huella_precios": huella,
         "version_codigo": version_codigo,
